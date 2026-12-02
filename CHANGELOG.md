@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-02
+
+### Fixed
+- Refreshing an OAuth token no longer drops the grok CLI's own fields (user and principal ids, profile, retention flags) from `~/.grok/auth.json`. Only `key`, `refresh_token`, and `expires_at` are updated, so the grok CLI no longer treats the file as corrupt and asks you to sign in again ([#3](https://github.com/notfixingit3/grok-image-mcp/issues/3), [#4](https://github.com/notfixingit3/grok-image-mcp/pull/4)). Warm thanks to [@vasylNaumenko](https://github.com/vasylNaumenko) for both reporting the bug and contributing the fix.
+- Writing a refreshed OAuth token no longer panics when a scope entry in `~/.grok/auth.json` is JSON `null`, or when the whole file is `null`. The `key`, `refresh_token`, and `expires_at` are written for that scope, and other scopes and fields the server does not model are left in place.
+
+### Changed
+- README and test report now say Go 1.27+, matching `go.mod` and the Dockerfile.
+
 ## [0.3.0] - 2026-11-20
 
 ### Added
