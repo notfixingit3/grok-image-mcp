@@ -139,6 +139,43 @@ func TestRefreshGrokOAuthToken(t *testing.T) {
 	}
 }
 
+func TestPersistGrokAuthEntryKeepsFieldsItDoesNotModel(t *testing.T) {
+	scope := "https://auth.x.ai::test-client"
+	path := filepath.Join(t.TempDir(), "auth.json")
+	stored := `{"` + scope + `":{"key":"old-access","refresh_token":"old-refresh","expires_at":"2026-01-01T00:00:00.000000Z",` +
+		`"user_id":"u-1","principal_id":"p-1","first_name":"Ada","team_zero_data_retention":true}}`
+	if err := os.WriteFile(path, []byte(stored), 0600); err != nil {
+		t.Fatal(err)
+	}
+
+	entry := grokAuthEntry{Key: "new-access", RefreshToken: "new-refresh", ExpiresAt: "2026-01-01T04:00:00.000000Z"}
+	if err := persistGrokAuthEntry(path, scope, entry); err != nil {
+		t.Fatalf("persistGrokAuthEntry failed: %v", err)
+	}
+
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var written map[string]map[string]any
+	if err := json.Unmarshal(data, &written); err != nil {
+		t.Fatal(err)
+	}
+	got := written[scope]
+	want := map[string]any{
+		"key": "new-access", "refresh_token": "new-refresh", "expires_at": "2026-01-01T04:00:00.000000Z",
+		"user_id": "u-1", "principal_id": "p-1", "first_name": "Ada", "team_zero_data_retention": true,
+	}
+	if len(got) != len(want) {
+		t.Fatalf("entry has %d fields, want %d: %v", len(got), len(want), got)
+	}
+	for name, value := range want {
+		if got[name] != value {
+			t.Fatalf("%s = %v, want %v", name, got[name], value)
+		}
+	}
+}
+
 func TestCredentialSourceDescription(t *testing.T) {
 	if got := credentialSourceDescription("grok_oauth (user@example.com)"); !strings.Contains(got, "subscription OAuth") {
 		t.Fatalf("unexpected description: %q", got)
