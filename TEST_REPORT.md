@@ -5,7 +5,7 @@ This report documents integration tests and **release proof images** — real Gr
 ## Version: `v0.2.0` (main)
 - **Build Date**: 2026-06-08
 - **Platform**: macOS arm64 (`darwin/arm64`)
-- **Go Version**: `go1.22+`
+- **Go Version**: `go1.27+`
 - **Auth**: Grok subscription OAuth (`~/.grok/auth.json`)
 - **Conversion Source**: [nano-banana-mcpv2](https://github.com/notfixingit3/nano-banana-mcpv2)
 
