@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.22+-00ADD8?logo=go&logoColor=white" alt="Go 1.22+" /></a>
+  <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white" alt="Go 1.27+" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-stdio-8B5CF6" alt="MCP" /></a>
   <a href="https://docs.x.ai/developers/model-capabilities/imagine"><img src="https://img.shields.io/badge/xAI-Grok%20Imagine-000000" alt="xAI Grok Imagine" /></a>
   <a href="TEST_REPORT.md"><img src="https://img.shields.io/badge/tests-mock%20%2B%20protocol-brightgreen" alt="Tests" /></a>

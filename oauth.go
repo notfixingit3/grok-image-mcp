@@ -230,6 +230,10 @@ func persistGrokAuthEntry(path, scope string, entry grokAuthEntry) error {
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return err
 	}
+	// A top-level JSON null unmarshals to a nil map; assigning into it panics.
+	if raw == nil {
+		raw = map[string]json.RawMessage{}
+	}
 	// The refresh is merged into the stored entry: the grok CLI keeps fields this
 	// server does not model (ids, profile, retention flags) and takes an entry
 	// without them for a corrupt file, setting it aside and signing in again.
@@ -238,6 +242,10 @@ func persistGrokAuthEntry(path, scope string, entry grokAuthEntry) error {
 		if err := json.Unmarshal(previous, &fields); err != nil {
 			return err
 		}
+	}
+	// A JSON null scope entry also unmarshals to a nil map.
+	if fields == nil {
+		fields = map[string]json.RawMessage{}
 	}
 	for name, value := range map[string]string{
 		"key":           entry.Key,
