@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Updated the Docker builder to `golang:1.27-alpine3.25` and the runtime image to `alpine:3.25` ([#8](https://github.com/notfixingit3/grok-image-mcp/pull/8)).
+- Configured `actions/setup-go` in CI and release workflows to check for the latest Go 1.27 patch release while keeping module caching disabled.
+
 ## [0.3.1] - 2026-12-02
 
 ### Fixed
