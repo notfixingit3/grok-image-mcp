@@ -406,6 +406,8 @@ Config file fallback: `~/.grok-image-config.json` via the `configure_xai_token` 
 | **Pre-built binary** | [GitHub Releases](https://github.com/notfixingit3/grok-image-mcp/releases) |
 | **Docker** | `docker build -t grok-image-mcp .` |
 
+The multi-stage Docker build uses `golang:1.27-alpine3.25` for the builder and `alpine:3.25` for the runtime image.
+
 Docker MCP config (live):
 
 ```json
@@ -467,6 +469,8 @@ Override with `GROK_IMAGES_DIR`.
 - **`main`** — stable releases (`v*.*.*`)
 
 Changes go to `dev`, then PR to `main`. Tag betas on `dev` (e.g. `v0.2.0-beta.0`), stable releases on `main`.
+
+Development follow-ups and deferred verification are tracked in [TODO.md](TODO.md).
 
 ---
 
