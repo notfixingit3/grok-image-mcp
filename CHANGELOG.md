@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added a `Security` GitHub Actions workflow that runs pinned Trivy (filesystem and Docker image) and govulncheck CVE scans on pull requests and pushes to `main`, and weekly on Mondays.
+
 ### Changed
 - Updated the Docker builder to `golang:1.27-alpine3.25` and the runtime image to `alpine:3.25` ([#8](https://github.com/notfixingit3/grok-image-mcp/pull/8)).
 - Configured `actions/setup-go` in CI and release workflows to check for the latest Go 1.27 patch release while keeping module caching disabled.
