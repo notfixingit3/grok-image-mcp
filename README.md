@@ -470,6 +470,8 @@ Override with `GROK_IMAGES_DIR`.
 
 Changes go to `dev`, then PR to `main`. Tag betas on `dev` (e.g. `v0.2.0-beta.0`), stable releases on `main`.
 
+A `Security` workflow runs Trivy (filesystem and image) and govulncheck on PRs and pushes to `main`, and weekly on Mondays.
+
 Development follow-ups and deferred verification are tracked in [TODO.md](TODO.md).
 
 ---
